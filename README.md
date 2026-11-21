@@ -43,8 +43,10 @@ The default Java 21 runtime matches each native release binary:
 | `linux/amd64` | `eclipse-temurin:21-jre-jammy` | 22.04 |
 | `linux/arm64` | `eclipse-temurin:21-jre-noble` | 24.04 |
 
-The `ubuntu-22.04` part of an asset filename does not select the container's
-base image; the Dockerfile selects it from the target architecture. An explicit
+Native release assets use `dtlv-<version>-linux-amd64.zip` and
+`dtlv-<version>-linux-aarch64.zip`; Docker's `arm64` target maps to the release
+architecture `aarch64`. These filenames do not specify an Ubuntu version. The
+Dockerfile selects the base image from the target architecture. An explicit
 `JAVA_IMAGE` build argument overrides that selection and must be compatible
 with the corresponding native binary.
 
@@ -60,14 +62,14 @@ standalone Linux host, the builder needs emulation support or native nodes for
 both platforms; see the Docker Buildx documentation linked above.
 
 Log in to Docker Hub, then build and push a version (the Dockerfile defaults to
-Datalevin 1.2.10):
+Datalevin 1.2.11):
 
 ```console
 docker login
 docker buildx build --builder datalevin-builder --pull \
   --platform linux/amd64,linux/arm64 \
-  --build-arg DATALEVIN_VERSION=1.2.10 \
-  --tag huahaiy/datalevin:1.2.10 \
+  --build-arg DATALEVIN_VERSION=1.2.11 \
+  --tag huahaiy/datalevin:1.2.11 \
   --push .
 ```
 
@@ -76,20 +78,22 @@ The `--push` option publishes both images and their shared manifest in one step.
 Verify the published platforms with:
 
 ```console
-docker buildx imagetools inspect huahaiy/datalevin:1.2.10
+docker buildx imagetools inspect huahaiy/datalevin:1.2.11
 ```
 
 For a local multi-platform build with Docker's containerd image store enabled,
-use the default builder and load both platforms without publishing:
+use the active Docker context's built-in builder to load both platforms locally.
+If you have selected a custom builder, pass the context name with `--builder`
+(for example, `--builder desktop-linux` on Docker Desktop).
 
 ```console
-docker buildx build --builder default --pull \
+docker buildx build --pull \
   --platform linux/amd64,linux/arm64 \
-  --build-arg DATALEVIN_VERSION=1.2.10 \
-  --tag huahaiy/datalevin:1.2.10 \
+  --build-arg DATALEVIN_VERSION=1.2.11 \
+  --tag huahaiy/datalevin:1.2.11 \
   --load .
-docker run --rm --platform linux/amd64 huahaiy/datalevin:1.2.10 dtlv help
-docker run --rm --platform linux/arm64 huahaiy/datalevin:1.2.10 dtlv help
+docker run --rm --platform linux/amd64 huahaiy/datalevin:1.2.11 dtlv help
+docker run --rm --platform linux/arm64 huahaiy/datalevin:1.2.11 dtlv help
 ```
 
 With Docker's classic image store, use the `datalevin-builder` builder with a

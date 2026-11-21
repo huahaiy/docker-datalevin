@@ -8,7 +8,7 @@ FROM eclipse-temurin:21-jre-noble AS java-arm64
 FROM ${JAVA_IMAGE:-java-${TARGETARCH}}
 
 ARG TARGETARCH
-ARG DATALEVIN_VERSION=1.2.10
+ARG DATALEVIN_VERSION=1.2.11
 
 LABEL maintainer="Huahai Yang <huahai.yang@gmail.com>" \
       org.opencontainers.image.title="Datalevin" \
@@ -20,10 +20,10 @@ RUN echo "#!/bin/sh\nexit 0" > /usr/sbin/policy-rc.d
 RUN set -eux; \
   case "${TARGETARCH}" in \
     amd64) \
-      native_asset="dtlv-${DATALEVIN_VERSION}-ubuntu-22.04-amd64.zip" \
+      native_asset="dtlv-${DATALEVIN_VERSION}-linux-amd64.zip" \
       ;; \
     arm64) \
-      native_asset="dtlv-${DATALEVIN_VERSION}-ubuntu-24.04-arm-aarch64.zip" \
+      native_asset="dtlv-${DATALEVIN_VERSION}-linux-aarch64.zip" \
       ;; \
     *) \
       echo "Unsupported target architecture: ${TARGETARCH}" >&2; \
