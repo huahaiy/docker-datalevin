@@ -17,7 +17,7 @@ username = dummy
 password = dummy
 
 [program:datalevin]
-command=java --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -jar /opt/datalevin.jar serv -v -r $DATALEVIN_ROOT -p $DATALEVIN_PORT
+command=/usr/bin/dtlv serv -v -r $DATALEVIN_ROOT -p $DATALEVIN_PORT
 stdout_logfile=/dev/stdout
 stdout_logfile_maxbytes=0
 redirect_stderr=true

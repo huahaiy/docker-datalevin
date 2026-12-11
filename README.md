@@ -13,42 +13,29 @@ docker run --env DATALEVIN_PORT=8899 -p 8899:8899 -v /tmp/data:/data huahaiy/dat
 ```
 This will run the Datalevin server, with data in /tmp/data on your host, and listening to port 8899.
 
-The server runs the JVM version of Datalevin as it is suitable for long running process.
+The server and the `dtlv` command both run from the standalone Datalevin JAR.
 
 ## Run as a shell command
 
-This will enter the Datalevin REPL:
+To start the Datalevin REPL, run
 
 ```console
- docker run -i  huahaiy/datalevin dtlv
+docker run -it --rm huahaiy/datalevin dtlv
 ```
 
-This will show Datalevin help screen.
+To display CLI help, run
 
 ```console
- docker run huahaiy/datalevin dtlv help
+docker run --rm huahaiy/datalevin dtlv help
 ```
-
-Shell command runs the GraalVM native image version of Datalevin as it has fast startup.
 
 ## Building and publishing multi-platform images
 
 The image supports `linux/amd64` and `linux/arm64` under a single tag. Docker
 automatically selects the matching architecture when pulling the image.
 
-The default Java 21 runtime matches each native release binary:
-
-| Platform | Runtime image | Ubuntu release |
-| --- | --- | --- |
-| `linux/amd64` | `eclipse-temurin:21-jre-jammy` | 22.04 |
-| `linux/arm64` | `eclipse-temurin:21-jre-noble` | 24.04 |
-
-Native release assets use `dtlv-<version>-linux-amd64.zip` and
-`dtlv-<version>-linux-aarch64.zip`; Docker's `arm64` target maps to the release
-architecture `aarch64`. These filenames do not specify an Ubuntu version. The
-Dockerfile selects the base image from the target architecture. An explicit
-`JAVA_IMAGE` build argument overrides that selection and must be compatible
-with the corresponding native binary.
+Both platforms default to `eclipse-temurin:21-jre-noble` and use the same JAR.
+Set the `JAVA_IMAGE` build argument to use a different apt-based Java runtime.
 
 Use [Docker Buildx](https://docs.docker.com/build/building/multi-platform/) to
 build both platforms and publish them together. Create a builder once:
