@@ -3,7 +3,7 @@
 ARG JAVA_IMAGE
 FROM ${JAVA_IMAGE:-eclipse-temurin:21-jre-noble}
 
-ARG DATALEVIN_VERSION=1.2.11
+ARG DATALEVIN_VERSION=1.2.13
 
 LABEL maintainer="Huahai Yang <huahai.yang@gmail.com>" \
       org.opencontainers.image.title="Datalevin" \
